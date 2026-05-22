@@ -10,7 +10,7 @@ const sendOTPEmail = async (email, otp) => {
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #c5a880; border-radius: 8px; overflow: hidden; background-color: #0f0f11; color: #ffffff;">
       <div style="background-color: #1a1a1d; padding: 20px; text-align: center; border-bottom: 2px solid #c5a880;">
-        <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LOUNGE</h1>
+        <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LAWNS</h1>
       </div>
       <div style="padding: 30px; text-align: center;">
         <p style="font-size: 16px; color: #d1d5db; margin-bottom: 24px;">Please use the following One-Time Password (OTP) to log in to your account:</p>
@@ -20,11 +20,11 @@ const sendOTPEmail = async (email, otp) => {
         <p style="font-size: 14px; color: #9ca3af; margin-top: 24px;">This code is valid for 5 minutes. Please do not share this OTP with anyone.</p>
       </div>
       <div style="background-color: #1a1a1d; padding: 15px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #27272a;">
-        &copy; 2026 Mira Lounge. All rights reserved.
+        &copy; 2026 Mira Lawns. All rights reserved.
       </div>
     </div>
   `;
-  await sendEmail(email, "Your OTP Verification Code - Mira Lounge", html);
+  await sendEmail(email, "Your OTP Verification Code - Mira Lawns", html);
 };
 
 // @desc    Auth user & get token

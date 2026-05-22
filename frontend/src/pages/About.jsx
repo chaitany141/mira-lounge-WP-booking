@@ -2,7 +2,7 @@ const About = () => {
   return (
     <div className="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-16">
-        <h1 className="text-5xl font-heading text-mira-gold mb-4">About Mira Lounge</h1>
+        <h1 className="text-5xl font-heading text-mira-gold mb-4">About Mira Lawns</h1>
         <p className="text-xl text-gray-400 max-w-2xl mx-auto">Discover the perfect blend of traditional elegance and modern luxury.</p>
       </div>
       
@@ -10,7 +10,7 @@ const About = () => {
         <div className="space-y-6">
           <h2 className="text-3xl font-heading text-white">Our Heritage</h2>
           <p className="text-gray-300 leading-relaxed">
-            Established with a vision to provide a breathtaking setting for life's most precious moments, Mira Lounge stands as a beacon of luxury in Sarojini Nagar, Delhi. Our grand hall is meticulously designed with intricate details, majestic chandeliers, and a layout that accommodates both grandeur and intimacy.
+            Established with a vision to provide a breathtaking setting for life's most precious moments, Mira Lawns stands as a beacon of luxury in Sarojini Nagar, Delhi. Our grand hall is meticulously designed with intricate details, majestic chandeliers, and a layout that accommodates both grandeur and intimacy.
           </p>
           <ul className="space-y-4 text-gray-300">
             <li className="flex items-center"><span className="w-2 h-2 bg-mira-gold rounded-full mr-3"></span> Capacity: 500 - 1000 Guests</li>

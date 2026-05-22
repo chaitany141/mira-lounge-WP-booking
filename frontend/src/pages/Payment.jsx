@@ -122,7 +122,7 @@ const Payment = () => {
           key: import.meta.env.VITE_RAZORPAY_KEY_ID || 'rzp_test_SqQZPGurw9sJUt',
           amount: data.order.amount,
           currency: data.order.currency,
-          name: 'Mira Lounge',
+          name: 'Mira Lawns',
           description: 'Advance Booking Payment',
           order_id: data.order.id,
           handler: async (response) => {
@@ -224,7 +224,7 @@ const Payment = () => {
     <div className="py-24 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-heading text-mira-gold mb-2">Secure Checkout</h1>
-        <p className="text-gray-400 font-light">Finalize your slot reservation at Mira Lounge</p>
+        <p className="text-gray-400 font-light">Finalize your slot reservation at Mira Lawns</p>
       </div>
 
       <div className="glass-card p-8 sm:p-12">
@@ -296,7 +296,7 @@ const Payment = () => {
                 <h3 className="text-2xl font-heading text-white mb-2">Cash Reservation Confirmed</h3>
                 <p className="text-mira-gold font-medium mb-4">Awaiting cash advance payment at venue</p>
                 <p className="text-gray-400 max-w-md mx-auto leading-relaxed mb-8">
-                  Your event slot is reserved! Please visit Mira Lounge within 48 hours to complete the cash advance payment of ₹{booking.advance_paid.toLocaleString()} to lock in your booking.
+                  Your event slot is reserved! Please visit Mira Lawns within 48 hours to complete the cash advance payment of ₹{booking.advance_paid.toLocaleString()} to lock in your booking.
                 </p>
                 <div className="flex gap-4 justify-center">
                   <button onClick={() => handleCheckout('Online')} disabled={checkoutLoading} className="btn-gold px-6 py-2 text-sm">Pay Online Instead</button>

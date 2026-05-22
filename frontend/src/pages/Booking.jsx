@@ -1,11 +1,11 @@
 import { useEffect } from 'react';
 
 const WHATSAPP_NUMBER = '7620503715'; // Configurable WhatsApp number (with country code, no + or spaces)
-const WHATSAPP_MESSAGE = 'Hello Mira Lounge, I would like to request a booking. Please share details regarding availability and package pricing.';
+const WHATSAPP_MESSAGE = 'Hello Mira Lawns, I would like to request a booking. Please share details regarding availability and package pricing.';
 
 const Booking = () => {
   useEffect(() => {
-    document.title = "Book Your Event | Mira Lounge";
+    document.title = "Book Your Event | Mira Lawns";
   }, []);
 
   const handleWhatsAppRedirect = () => {

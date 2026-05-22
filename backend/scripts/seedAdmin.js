@@ -6,14 +6,14 @@ dotenv.config();
 
 mongoose.connect(process.env.MONGO_URI).then(async () => {
   console.log('MongoDB connected');
-  const adminExists = await User.findOne({ email: 'admin@miralounge.com' });
+  const adminExists = await User.findOne({ email: 'admin@miralawns.com' });
   if (adminExists) {
     console.log('Admin already exists');
     process.exit();
   }
   const admin = new User({
     name: 'Mira Admin',
-    email: 'admin@miralounge.com',
+    email: 'admin@miralawns.com',
     password: 'adminpassword123',
     role: 'admin',
     phone: '9999999999'

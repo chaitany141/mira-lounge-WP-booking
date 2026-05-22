@@ -1,6 +1,6 @@
-# Mira Lounge 💍✨
+# Mira Lawns 💍✨
 
-A premium full-stack MERN wedding hall booking platform built for **Mira Lounge**, a luxury wedding venue located in **Sarojini Nagar, Delhi**.
+A premium full-stack MERN wedding hall booking platform built for **Mira Lawns**, a luxury wedding venue located in **Sarojini Nagar, Delhi**.
 
 The platform provides a cinematic luxury experience where users can:
 
@@ -27,7 +27,7 @@ https://mira-launge.vercel.app/
 Admin Demo Credentials:
 
 ```bash
-Email: admin@miralounge.com
+Email: admin@miralawns.com
 Password: ********
 ```
 

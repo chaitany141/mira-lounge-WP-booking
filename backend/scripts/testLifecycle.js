@@ -16,11 +16,11 @@ mongoose.connect(process.env.MONGO_URI).then(async () => {
   console.log('Connected to MongoDB');
 
   // 1. Get or Create a test user
-  let user = await User.findOne({ email: 'testuser@miralounge.com' });
+  let user = await User.findOne({ email: 'testuser@miralawns.com' });
   if (!user) {
     user = new User({
       name: 'Test Customer',
-      email: 'testuser@miralounge.com',
+      email: 'testuser@miralawns.com',
       password: 'testpassword123',
       phone: '9876543210'
     });

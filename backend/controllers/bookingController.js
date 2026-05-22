@@ -200,12 +200,12 @@ const updateBookingStatus = async (req, res) => {
           const rejectHtml = `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ef4444; border-radius: 8px; overflow: hidden; background-color: #0f0f11; color: #ffffff;">
               <div style="background-color: #1a1a1d; padding: 20px; text-align: center; border-bottom: 2px solid #ef4444;">
-                <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LOUNGE</h1>
+                <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LAWNS</h1>
               </div>
               <div style="padding: 30px;">
                 <h2 style="color: #ef4444; border-bottom: 1px solid #27272a; padding-bottom: 10px; margin-top: 0;">Booking Request Update</h2>
                 <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Dear ${other.user_id.name || 'Valued Customer'},</p>
-                <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Thank you for your interest in Mira Lounge. We regret to inform you that we are unable to accept your booking request for the selected date, as it has been booked by another party:</p>
+                <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Thank you for your interest in Mira Lawns. We regret to inform you that we are unable to accept your booking request for the selected date, as it has been booked by another party:</p>
                 
                 <div style="background-color: #1e1e24; border: 1px solid #27272a; border-radius: 6px; padding: 20px; margin: 25px 0;">
                   <table style="width: 100%; border-collapse: collapse; color: #e5e7eb; font-size: 14px;">
@@ -226,12 +226,12 @@ const updateBookingStatus = async (req, res) => {
                 <p style="font-size: 15px; color: #9ca3af; line-height: 1.6;">We apologize for this conflict and hope we can host your event on another date. Please check availability for other dates on our website.</p>
               </div>
               <div style="background-color: #1a1a1d; padding: 15px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #27272a;">
-                &copy; 2026 Mira Lounge. All rights reserved.
+                &copy; 2026 Mira Lawns. All rights reserved.
               </div>
             </div>
           `;
           try {
-            await sendEmail(other.user_id.email, "Booking Update - Mira Lounge", rejectHtml);
+            await sendEmail(other.user_id.email, "Booking Update - Mira Lawns", rejectHtml);
           } catch (err) {
             console.error('Failed to send cascading rejection email:', err);
           }
@@ -260,12 +260,12 @@ const updateBookingStatus = async (req, res) => {
       const mailHtml = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #c5a880; border-radius: 8px; overflow: hidden; background-color: #0f0f11; color: #ffffff;">
           <div style="background-color: #1a1a1d; padding: 20px; text-align: center; border-bottom: 2px solid #c5a880;">
-            <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LOUNGE</h1>
+            <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LAWNS</h1>
           </div>
           <div style="padding: 30px;">
             <h2 style="color: #c5a880; border-bottom: 1px solid #27272a; padding-bottom: 10px; margin-top: 0;">Booking Request Accepted!</h2>
             <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Dear ${updatedBooking.user_id.name || 'Valued Customer'},</p>
-            <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">We are delighted to inform you that your booking request for <strong>Mira Lounge</strong> has been <strong>Approved</strong>!</p>
+            <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">We are delighted to inform you that your booking request for <strong>Mira Lawns</strong> has been <strong>Approved</strong>!</p>
             <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">To secure your date, please proceed with paying the 25% advance amount of <strong>₹${updatedBooking.advance_paid.toLocaleString()}</strong> by clicking the button below:</p>
 
             <div style="text-align: center; margin: 30px 0;">
@@ -303,15 +303,15 @@ const updateBookingStatus = async (req, res) => {
             </div>
             
             <p style="font-size: 15px; color: #9ca3af; line-height: 1.6;">Our event coordinator will reach out to you shortly to discuss setup preferences, menu choices, and other custom arrangements.</p>
-            <p style="font-size: 15px; color: #9ca3af; line-height: 1.6;">Thank you for choosing Mira Lounge. We look forward to hosting an unforgettable event for you!</p>
+            <p style="font-size: 15px; color: #9ca3af; line-height: 1.6;">Thank you for choosing Mira Lawns. We look forward to hosting an unforgettable event for you!</p>
           </div>
           <div style="background-color: #1a1a1d; padding: 15px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #27272a;">
-            &copy; 2026 Mira Lounge. All rights reserved.
+            &copy; 2026 Mira Lawns. All rights reserved.
           </div>
         </div>
       `;
       try {
-        await sendEmail(updatedBooking.user_id.email, "Booking Confirmed & Awaiting Payment - Mira Lounge", mailHtml);
+        await sendEmail(updatedBooking.user_id.email, "Booking Confirmed & Awaiting Payment - Mira Lawns", mailHtml);
       } catch (err) {
         console.error('Failed to send booking approval email:', err);
       }
@@ -319,12 +319,12 @@ const updateBookingStatus = async (req, res) => {
       const mailHtml = `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #ef4444; border-radius: 8px; overflow: hidden; background-color: #0f0f11; color: #ffffff;">
           <div style="background-color: #1a1a1d; padding: 20px; text-align: center; border-bottom: 2px solid #ef4444;">
-            <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LOUNGE</h1>
+            <h1 style="color: #c5a880; margin: 0; font-size: 28px; letter-spacing: 2px;">MIRA LAWNS</h1>
           </div>
           <div style="padding: 30px;">
             <h2 style="color: #ef4444; border-bottom: 1px solid #27272a; padding-bottom: 10px; margin-top: 0;">Booking Request Update</h2>
             <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Dear ${updatedBooking.user_id.name || 'Valued Customer'},</p>
-            <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Thank you for your interest in Mira Lounge. We regret to inform you that we are unable to accept your booking request for the selected date:</p>
+            <p style="font-size: 16px; color: #e5e7eb; line-height: 1.6;">Thank you for your interest in Mira Lawns. We regret to inform you that we are unable to accept your booking request for the selected date:</p>
             
             <div style="background-color: #1e1e24; border: 1px solid #27272a; border-radius: 6px; padding: 20px; margin: 25px 0;">
               <table style="width: 100%; border-collapse: collapse; color: #e5e7eb; font-size: 14px;">
@@ -353,12 +353,12 @@ const updateBookingStatus = async (req, res) => {
             <p style="font-size: 15px; color: #9ca3af; line-height: 1.6;">We apologize for the inconvenience and hope to have the opportunity to host your event in the future. Please feel free to check other available dates.</p>
           </div>
           <div style="background-color: #1a1a1d; padding: 15px; text-align: center; font-size: 12px; color: #6b7280; border-top: 1px solid #27272a;">
-            &copy; 2026 Mira Lounge. All rights reserved.
+            &copy; 2026 Mira Lawns. All rights reserved.
           </div>
         </div>
       `;
       try {
-        await sendEmail(updatedBooking.user_id.email, "Booking Request Declined - Mira Lounge", mailHtml);
+        await sendEmail(updatedBooking.user_id.email, "Booking Request Declined - Mira Lawns", mailHtml);
       } catch (err) {
         console.error('Failed to send booking rejection email:', err);
       }

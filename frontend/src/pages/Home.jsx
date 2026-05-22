@@ -51,7 +51,7 @@ const Home = () => {
         <div ref={textRef} className="relative z-20 text-center px-4 max-w-4xl mx-auto">
           <h2 className="text-mira-gold tracking-[0.2em] uppercase text-sm mb-4">Welcome to</h2>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading text-white mb-6 drop-shadow-lg">
-            Mira Lounge
+            Mira Lawns
           </h1>
           <p className="text-xl md:text-2xl text-gray-200 mb-10 font-light drop-shadow-md">
             Celebrate Your Forever in Unmatched Luxury
@@ -74,7 +74,7 @@ const Home = () => {
             <div>
               <h2 className="text-4xl md:text-5xl font-heading text-mira-gold mb-6">A Venue Like No Other</h2>
               <p className="text-gray-300 text-lg leading-relaxed mb-6">
-                Located in the heart of Sarojini Nagar, Delhi, Mira Lounge is a premium destination designed to turn your dream wedding into reality. With our state-of-the-art facilities, opulent interiors, and world-class hospitality, we ensure every moment is magical.
+                Located in the heart of Sarojini Nagar, Delhi, Mira Lawns is a premium destination designed to turn your dream wedding into reality. With our state-of-the-art facilities, opulent interiors, and world-class hospitality, we ensure every moment is magical.
               </p>
               <p className="text-gray-300 text-lg leading-relaxed mb-8">
                 From intimate gatherings to grand celebrations, our versatile spaces and dedicated team provide an unforgettable experience tailored just for you.
@@ -87,7 +87,7 @@ const Home = () => {
               <div className="absolute inset-0 bg-gradient-to-tr from-mira-gold/20 to-transparent z-10"></div>
               <img 
                 src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069" 
-                alt="Mira Lounge Interior" 
+                alt="Mira Lawns Interior" 
                 className="w-full h-full object-cover"
               />
             </div>

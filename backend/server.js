@@ -40,5 +40,5 @@ app.use((err, req, res, next) => {
 
 // Basic Route
 app.get('/', (req, res) => {
-  res.send('Mira Lounge API is running...');
+  res.send('Mira Lawns API is running...');
 });

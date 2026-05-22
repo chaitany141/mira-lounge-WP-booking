@@ -147,7 +147,7 @@ const AdminDashboard = () => {
                 value={loginForm.email} 
                 onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })} 
                 className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" 
-                placeholder="admin@miralounge.com" 
+                placeholder="admin@miralawns.com" 
               />
             </div>
             <div>

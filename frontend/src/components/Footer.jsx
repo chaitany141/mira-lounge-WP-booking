@@ -6,7 +6,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           <div className="col-span-1 md:col-span-2">
-            <h2 className="text-3xl font-heading text-mira-gold mb-4">Mira Lounge</h2>
+            <h2 className="text-3xl font-heading text-mira-gold mb-4">Mira Lawns</h2>
             <p className="text-gray-400 mb-6 max-w-sm">
               Experience the epitome of luxury and elegance at Delhi's premier wedding destination. Celebrate your forever in style.
             </p>
@@ -31,12 +31,12 @@ const Footer = () => {
               <li>123 Luxury Avenue</li>
               <li>Sarojini Nagar, Delhi</li>
               <li>+91 1234567890</li>
-              <li>info@miralounge.com</li>
+              <li>info@miralawns.com</li>
             </ul>
           </div>
         </div>
         <div className="mt-12 pt-8 border-t border-mira-gold/10 text-center text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Mira Lounge. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Mira Lawns. All rights reserved.</p>
         </div>
       </div>
     </footer>

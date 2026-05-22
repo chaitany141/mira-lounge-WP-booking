@@ -40,7 +40,7 @@ const getTransporter = () => {
  */
 const sendEmail = async (to, subject, html) => {
   const mailOptions = {
-    from: `"Mira Lounge" <${process.env.EMAIL_USER}>`,
+    from: `"Mira Lawns" <${process.env.EMAIL_USER}>`,
     to,
     subject,
     html,
