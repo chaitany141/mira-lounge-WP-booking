@@ -1,432 +1,79 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+
+const WHATSAPP_NUMBER = '7620503715'; // Configurable WhatsApp number (with country code, no + or spaces)
+const WHATSAPP_MESSAGE = 'Hello Mira Lounge, I would like to request a booking. Please share details regarding availability and package pricing.';
 
 const Booking = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [authData, setAuthData] = useState({ name: '', email: '', phone: '' });
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [showOtp, setShowOtp] = useState(false);
-  const [otp, setOtp] = useState('');
-
-  const [packages, setPackages] = useState([]);
-  const [loadingPackages, setLoadingPackages] = useState(true);
-
-  const [step, setStep] = useState(1);
-  const [formData, setFormData] = useState({
-    date: '',
-    guestCount: 500,
-    catering: '',
-    decoration: '',
-    addons: []
-  });
-
-  // Check authentication status on mount
   useEffect(() => {
-    const userInfo = localStorage.getItem('userInfo');
-    if (userInfo) {
-      setIsAuthenticated(true);
-    }
+    document.title = "Book Your Event | Mira Lounge";
   }, []);
 
-  // Fetch packages from database
-  useEffect(() => {
-    const fetchPackages = async () => {
-      try {
-        const API_BASE_URL = import.meta.env.MODE === 'production' ? 'https://mira-launge-1.onrender.com' : '';
-        const res = await fetch(`${API_BASE_URL}/api/packages`);
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'Failed to fetch packages');
-        setPackages(data);
-      } catch (err) {
-        console.error('Error fetching packages:', err);
-      } finally {
-        setLoadingPackages(false);
-      }
-    };
-    fetchPackages();
-  }, []);
-
-  const nextStep = () => {
-    if (step === 1) {
-      if (!formData.date) {
-        setError('Please select an event date.');
-        return;
-      }
-      if (formData.guestCount < 100 || formData.guestCount > 1000) {
-        setError('Guest count must be between 100 and 1000.');
-        return;
-      }
-    }
-    if (step === 2) {
-      if (!formData.catering) {
-        setError('Please select a catering package.');
-        return;
-      }
-      if (!formData.decoration) {
-        setError('Please select a decoration package.');
-        return;
-      }
-    }
-    setError('');
-    setStep(prev => prev + 1);
+  const handleWhatsAppRedirect = () => {
+    const encodedMessage = encodeURIComponent(WHATSAPP_MESSAGE);
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
-  
-  const prevStep = () => {
-    setError('');
-    setStep(prev => prev - 1);
-  };
-
-  const handleAuthChange = (e) => {
-    setAuthData({ ...authData, [e.target.name]: e.target.value });
-  };
-
-  const handleSendOtp = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError('');
-    try {
-      const API_BASE_URL = import.meta.env.MODE === 'production' ? 'https://mira-launge-1.onrender.com' : '';
-      const res = await fetch(`${API_BASE_URL}/api/auth/send-otp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: authData.name, email: authData.email, phone: authData.phone })
-      });
-      
-      const contentType = res.headers.get("content-type");
-      if (!contentType || !contentType.includes("application/json")) {
-        throw new Error("Server returned a non-JSON response. Please ensure your backend server was restarted!");
-      }
-      
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to send OTP');
-      
-      setShowOtp(true);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (e) => {
-    e.preventDefault();
-    setIsLoading(true);
-    setError('');
-    try {
-      const API_BASE_URL = import.meta.env.MODE === 'production' ? 'https://mira-launge-1.onrender.com' : '';
-      const res = await fetch(`${API_BASE_URL}/api/auth/verify-otp`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: authData.email, otp })
-      });
-      
-      const contentType = res.headers.get("content-type");
-      if (!contentType || !contentType.includes("application/json")) {
-        throw new Error("Server returned a non-JSON response. Please ensure your backend server was restarted!");
-      }
-      
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'OTP verification failed');
-      
-      localStorage.setItem('userInfo', JSON.stringify(data));
-      setIsAuthenticated(true);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Dynamic calculations
-  const selectedCatering = packages.find(p => p._id === formData.catering);
-  const selectedDecoration = packages.find(p => p._id === formData.decoration);
-  const selectedAddons = packages.filter(p => formData.addons.includes(p._id));
-
-  const cateringCost = selectedCatering ? selectedCatering.price * formData.guestCount : 0;
-  const decorationCost = selectedDecoration ? selectedDecoration.price : 0;
-  const addonsCost = selectedAddons.reduce((acc, p) => acc + p.price, 0);
-
-  const totalCost = cateringCost + decorationCost + addonsCost;
-  const advance = Math.round(totalCost * 0.25);
-
-  const handleBookingSubmit = async () => {
-    setIsLoading(true);
-    setError('');
-    try {
-      const userInfo = JSON.parse(localStorage.getItem('userInfo'));
-      if (!userInfo || !userInfo.token) {
-        throw new Error('You must be logged in to book.');
-      }
-
-      const API_BASE_URL = import.meta.env.MODE === 'production' ? 'https://mira-launge-1.onrender.com' : '';
-      const res = await fetch(`${API_BASE_URL}/api/bookings`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${userInfo.token}`
-        },
-        body: JSON.stringify({
-          date: formData.date,
-          guest_count: formData.guestCount,
-          catering_package: formData.catering,
-          decoration_package: formData.decoration,
-          addons: formData.addons,
-          total_cost: totalCost
-        })
-      });
-
-      const contentType = res.headers.get("content-type");
-      if (!contentType || !contentType.includes("application/json")) {
-        throw new Error("Unable to connect to the backend server. Please check if the backend server is running on port 5000.");
-      }
-
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to submit booking');
-
-      // Go to Success screen
-      setStep(4);
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  if (!isAuthenticated) {
-    return (
-      <div className="py-24 max-w-lg mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-heading text-mira-gold mb-4">Login to Book</h1>
-          <p className="text-gray-300">Please provide your details to continue</p>
-        </div>
-
-        <div className="glass-card p-8">
-          {error && <div className="bg-red-500/10 border border-red-500 text-red-500 p-3 rounded mb-6 text-sm">{error}</div>}
-          
-          {!showOtp ? (
-            <form onSubmit={handleSendOtp} className="space-y-4 animate-fade-in">
-              <div>
-                <label className="block text-gray-300 mb-2 text-sm">Full Name</label>
-                <input required type="text" name="name" value={authData.name} onChange={handleAuthChange} className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" placeholder="Enter your full name" />
-              </div>
-              <div>
-                <label className="block text-gray-300 mb-2 text-sm">Email Address</label>
-                <input required type="email" name="email" value={authData.email} onChange={handleAuthChange} className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" placeholder="Enter your email" />
-              </div>
-              <div>
-                <label className="block text-gray-300 mb-2 text-sm">Phone Number</label>
-                <input required type="tel" name="phone" value={authData.phone} onChange={handleAuthChange} className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" placeholder="Enter your phone number" />
-              </div>
-              <button type="submit" disabled={isLoading} className="btn-gold w-full mt-4 flex justify-center">
-                {isLoading ? 'Sending OTP...' : 'Get OTP'}
-              </button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-4 animate-fade-in">
-              <p className="text-gray-300 mb-4">OTP has been sent to {authData.email}</p>
-              <div>
-                <label className="block text-gray-300 mb-2 text-sm">Enter OTP</label>
-                <input required type="text" value={otp} onChange={(e) => setOtp(e.target.value)} className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" placeholder="6-digit code" maxLength={6} />
-              </div>
-              <button type="submit" disabled={isLoading} className="btn-gold w-full mt-4 flex justify-center">
-                {isLoading ? 'Verifying...' : 'Verify & Continue'}
-              </button>
-              <button type="button" onClick={() => setShowOtp(false)} className="text-sm text-mira-gold hover:text-white mt-4 block mx-auto">
-                Change Email
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-    );
-  }
 
   return (
-    <div className="py-24 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-heading text-mira-gold mb-4">Book Your Event</h1>
-        <div className="flex justify-center space-x-2">
-          {[1, 2, 3].map(s => (
-            <div key={s} className={`h-2 w-16 rounded ${s <= step || step === 4 ? 'bg-mira-gold' : 'bg-gray-700'}`}></div>
-          ))}
-        </div>
+    <div className="py-24 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center min-h-[70vh]">
+      <div className="text-center mb-10 max-w-2xl">
+        <h1 className="text-4xl sm:text-5xl font-heading text-mira-gold mb-4 uppercase tracking-wider">
+          Reserve Your Date
+        </h1>
+        <div className="h-[2px] w-24 bg-gradient-to-r from-transparent via-mira-gold to-transparent mx-auto mb-6"></div>
+        <p className="text-gray-300 text-lg font-light leading-relaxed">
+          Experience the epitome of luxury and elegance at Delhi's premier wedding destination. Connect with our dedicated reservation desk directly on WhatsApp to request your booking.
+        </p>
       </div>
 
-      <div className="glass-card p-8 sm:p-12">
-        {error && <div className="bg-red-500/10 border border-red-500 text-red-500 p-3 rounded mb-6 text-sm">{error}</div>}
+      <div className="glass-card p-8 sm:p-12 w-full max-w-2xl text-center relative overflow-hidden">
+        {/* Subtle gold decorative corner border */}
+        <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-mira-gold/40"></div>
+        <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-mira-gold/40"></div>
+        <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-mira-gold/40"></div>
+        <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-mira-gold/40"></div>
 
-        {loadingPackages ? (
-          <div className="text-center py-12 text-gray-400">Loading booking packages...</div>
-        ) : (
-          <>
-            {step === 1 && (
-              <div className="space-y-6 animate-fade-in">
-                <h2 className="text-2xl font-heading text-white mb-6">Event Details</h2>
-                <div>
-                  <label className="block text-gray-300 mb-2">Event Date</label>
-                  <input 
-                    type="date" 
-                    value={formData.date} 
-                    onChange={(e) => setFormData({ ...formData, date: e.target.value })} 
-                    min={new Date().toISOString().split('T')[0]}
-                    className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" 
-                  />
-                </div>
-                <div>
-                  <label className="block text-gray-300 mb-2">Estimated Guests (100 - 1000)</label>
-                  <input 
-                    type="number" 
-                    min="100" 
-                    max="1000" 
-                    value={formData.guestCount}
-                    onChange={(e) => setFormData({ ...formData, guestCount: Number(e.target.value) })}
-                    className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold" 
-                  />
-                </div>
-                <button onClick={nextStep} className="btn-gold w-full mt-8">Continue to Packages</button>
-              </div>
-            )}
+        <div className="flex justify-center mb-6">
+          <div className="p-4 bg-mira-gold/10 rounded-full border border-mira-gold/30">
+            <svg 
+              xmlns="http://www.w3.org/2000/svg" 
+              fill="none" 
+              viewBox="0 0 24 24" 
+              strokeWidth={1.5} 
+              stroke="currentColor" 
+              className="w-12 h-12 text-mira-gold"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+            </svg>
+          </div>
+        </div>
 
-            {step === 2 && (
-              <div className="space-y-6 animate-fade-in">
-                <h2 className="text-2xl font-heading text-white mb-6">Select Packages</h2>
-                <div>
-                  <label className="block text-gray-300 mb-2">Catering Package</label>
-                  <select 
-                    value={formData.catering}
-                    onChange={(e) => setFormData({ ...formData, catering: e.target.value })}
-                    className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold"
-                  >
-                    <option value="">Select Catering</option>
-                    {packages.filter(p => p.type === 'Catering').map(p => (
-                      <option key={p._id} value={p._id}>{p.name} (₹{p.price}/plate)</option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label className="block text-gray-300 mb-2">Decoration Package</label>
-                  <select 
-                    value={formData.decoration}
-                    onChange={(e) => setFormData({ ...formData, decoration: e.target.value })}
-                    className="w-full bg-mira-black border border-mira-gold/30 rounded-md px-4 py-3 text-white focus:outline-none focus:border-mira-gold"
-                  >
-                    <option value="">Select Decoration</option>
-                    {packages.filter(p => p.type === 'Decoration').map(p => (
-                      <option key={p._id} value={p._id}>{p.name} (₹{p.price.toLocaleString()})</option>
-                    ))}
-                  </select>
-                </div>
-                
-                <div className="pt-4">
-                  <label className="block text-gray-300 mb-4">Optional Add-ons</label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {packages.filter(p => p.type === 'Addon').map(p => {
-                      const isSelected = formData.addons.includes(p._id);
-                      return (
-                        <div 
-                          key={p._id}
-                          onClick={() => {
-                            const newAddons = isSelected
-                              ? formData.addons.filter(id => id !== p._id)
-                              : [...formData.addons, p._id];
-                            setFormData({ ...formData, addons: newAddons });
-                          }}
-                          className={`cursor-pointer p-4 rounded-md border text-left transition-all ${
-                            isSelected 
-                              ? 'border-mira-gold bg-mira-gold/10' 
-                              : 'border-mira-gold/20 bg-mira-black hover:border-mira-gold/50'
-                          }`}
-                        >
-                          <div className="font-semibold text-white">{p.name}</div>
-                          <div className="text-xs text-gray-400 my-1 line-clamp-2">{p.description}</div>
-                          <div className="text-mira-gold font-medium mt-2">₹{p.price.toLocaleString()}</div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
+        <h3 className="text-2xl font-heading text-white mb-4">Direct WhatsApp Booking</h3>
+        <p className="text-gray-400 mb-8 max-w-md mx-auto leading-relaxed">
+          Chat with our booking managers to check calendar availability, request tailored catering menus, select custom decoration packages, and secure your event.
+        </p>
 
-                <div className="flex justify-between mt-8">
-                  <button onClick={prevStep} className="btn-outline-gold">Back</button>
-                  <button onClick={nextStep} className="btn-gold">Continue to Summary</button>
-                </div>
-              </div>
-            )}
+        <button 
+          onClick={handleWhatsAppRedirect}
+          className="btn-gold px-8 py-4 flex items-center justify-center gap-3 mx-auto text-lg group cursor-pointer"
+        >
+          {/* WhatsApp Logo Icon */}
+          <svg 
+            xmlns="http://www.w3.org/2000/svg" 
+            viewBox="0 0 448 512" 
+            className="w-6 h-6 fill-mira-black group-hover:scale-110 transition-transform duration-300"
+          >
+            <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L3 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+          </svg>
+          Book Now
+        </button>
 
-            {step === 3 && (
-              <div className="space-y-6 animate-fade-in">
-                <h2 className="text-2xl font-heading text-white mb-6">Booking Summary</h2>
-                <div className="bg-mira-black p-6 rounded-md border border-mira-gold/20 space-y-4">
-                  <div className="flex justify-between text-gray-300">
-                    <span>Date</span>
-                    <span className="text-white">{formData.date ? new Date(formData.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : ''}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-300">
-                    <span>Guests</span>
-                    <span className="text-white">{formData.guestCount}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-300">
-                    <span>Catering</span>
-                    <span className="text-white">{selectedCatering ? `${selectedCatering.name} (₹${selectedCatering.price}/plate)` : 'None'}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-300">
-                    <span>Decoration</span>
-                    <span className="text-white">{selectedDecoration ? `${selectedDecoration.name} (₹${selectedDecoration.price.toLocaleString()})` : 'None'}</span>
-                  </div>
-                  {selectedAddons.length > 0 && (
-                    <div className="flex justify-between text-gray-300">
-                      <span>Add-ons</span>
-                      <span className="text-white">{selectedAddons.map(a => a.name).join(', ')}</span>
-                    </div>
-                  )}
-                  <hr className="border-mira-gold/20" />
-                  <div className="flex justify-between text-gray-300">
-                    <span>Total Estimated Cost</span>
-                    <span className="text-xl text-mira-gold font-semibold">₹{totalCost.toLocaleString()}</span>
-                  </div>
-                  <div className="flex justify-between text-gray-300 font-semibold">
-                    <span>Advance Required (25%)</span>
-                    <span className="text-xl text-white">₹{advance.toLocaleString()}</span>
-                  </div>
-                </div>
-                <div className="flex justify-between mt-8">
-                  <button onClick={prevStep} className="btn-outline-gold">Back</button>
-                  <button 
-                    onClick={handleBookingSubmit} 
-                    disabled={isLoading}
-                    className="btn-gold px-8 flex justify-center items-center"
-                  >
-                    {isLoading ? 'Requesting...' : 'Request Booking'}
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {step === 4 && (
-              <div className="space-y-6 animate-fade-in text-center py-6">
-                <div className="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-900/30 border border-green-500/50 mb-6">
-                  <svg className="h-8 w-8 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <h2 className="text-3xl font-heading text-white mb-2">Request Submitted!</h2>
-                <p className="text-mira-gold font-medium mb-4">Your booking request status: Pending Review</p>
-                <p className="text-gray-400 max-w-md mx-auto leading-relaxed mb-8">
-                  We are currently reviewing the availability of the venue for your date. Once approved, you will receive an email containing a link to complete the advance payment of ₹{advance.toLocaleString()} to lock in your date.
-                </p>
-                <button 
-                  onClick={() => {
-                    setFormData({ date: '', guestCount: 500, catering: '', decoration: '', addons: [] });
-                    setStep(1);
-                  }}
-                  className="btn-gold px-8 py-3"
-                >
-                  Book Another Event
-                </button>
-              </div>
-            )}
-          </>
-        )}
+        <div className="mt-8 text-sm text-gray-500 font-light flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4 text-mira-gold/60">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+          </svg>
+          No account or login required.
+        </div>
       </div>
     </div>
   );
